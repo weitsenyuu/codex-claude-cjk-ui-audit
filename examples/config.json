@@ -1,0 +1,9 @@
+{
+  "base": "http://localhost:3000",
+  "widths": "320-768:8,1024,1440",
+  "settings": { "minLineHeight": 1.6, "minFont": 12 },
+  "pages": [
+    { "name": "home", "url": "/" },
+    { "name": "menu-open", "url": "/", "steps": [{ "click": "button[aria-label='Menu']" }, { "wait": 300 }] }
+  ]
+}

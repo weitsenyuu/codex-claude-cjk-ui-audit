@@ -70,3 +70,22 @@ test('desktop does not stop between scenes when wheels cross language or result 
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
 });
+
+test('the page bar can be dragged, clicked and moved with arrow keys', {skip:reason},async()=>{
+  const browser=await chromium.launch();
+  const p=await browser.newPage({viewport:{width:1004,height:762},reducedMotion:'no-preference'});
+  const errors=[]; p.on('pageerror',e=>errors.push(e.message));
+  const at=n=>p.waitForFunction(n=>!moving&&Math.abs(scrollY-n*size)<=2,n,{timeout:6000});
+  try {
+    await p.goto(url+'?lang=en');
+    const r=await p.locator('.rail').boundingBox(), y=r.y+r.height/2, x=n=>r.x+r.width*n/10;
+    await p.mouse.move(x(0),y); await p.mouse.down(); await p.mouse.move(x(6.2),y,{steps:6});
+    await p.waitForTimeout(400); // held still: the settling timer must not pull the page away
+    assert.ok(await p.evaluate(()=>Math.abs(scrollY/size-6.2)<.1));
+    assert.equal(await p.locator('.bar output').textContent(),'7/11 Punctuation');
+    await p.mouse.up(); await at(6);
+    await p.mouse.click(x(2),y); await at(2);
+    await p.locator('.bar').press('ArrowRight'); await at(3);
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); }
+});

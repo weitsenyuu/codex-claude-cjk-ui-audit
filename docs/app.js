@@ -218,12 +218,12 @@ function fit() {
 }
 
 /* Moving: touch uses the browser's own snapping. Wheel, trackpad and keys move exactly one page. */
-let moving = 0, target = 0;
+let moving = 0, moveSerial = 0, target = 0;
 function go(n) {
   n = clamp(n, 0, LAST);
   if (flat) { $('#p-' + PAGES.find((q) => n >= q.at && n <= q.to).id).scrollIntoView(); return; }
   if (reduce.matches) { scrollTo(0, n * size); return; }
-  const from = scrollY, to = n * size, begin = performance.now(), mine = ++moving, time = Math.min(1500, 850 + 90 * (Math.abs(n - position()) - 1)); target = n;
+  const from = scrollY, to = n * size, begin = performance.now(), mine = ++moveSerial, time = Math.min(1500, 850 + 90 * (Math.abs(n - position()) - 1)); target = n; moving = mine;
   root.style.scrollSnapType = 'none';
   const ease = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
   requestAnimationFrame(function tick(at) {
@@ -234,7 +234,11 @@ function go(n) {
 }
 let lastWheel = 0, lastSize = 0, spent = false, sum = 0;
 addEventListener('wheel', (e) => {
-  if (flat || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest?.("select,.found")) return;
+  if (flat || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  // Let a genuinely overflowing results list scroll internally, but never let
+  // its boundary (or a closed language selector) bypass page navigation.
+  const results = e.target.closest?.('.found');
+  if (results && !moving && (e.deltaY < 0 ? results.scrollTop > 1 : e.deltaY > 0 && results.scrollTop + results.clientHeight < results.scrollHeight - 1)) return;
   e.preventDefault();
   const now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 32 : 1), a = Math.abs(d);
   if (now - lastWheel > 160 || (!moving && a > lastSize * 1.7 + 6)) { spent = false; sum = 0; }   // a new swipe, not the tail of the last one
@@ -250,7 +254,20 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Home') { e.preventDefault(); go(0); } if (e.key === 'End') { e.preventDefault(); go(LAST); }
 });
 addEventListener('touchstart', () => { if (moving) { moving = 0; root.style.scrollSnapType = ''; } }, { passive: true });
-addEventListener('scroll', paint, { passive: true });
+// Desktop wheel navigation normally lands on a whole scene. Native scrolling
+// (focus restoration, iframe scroll chaining, accessibility controls) can bypass
+// the wheel handler. Settle an interrupted native scroll to the nearest scene.
+let settleScroll;
+addEventListener('scroll', () => {
+  paint();
+  clearTimeout(settleScroll);
+  if (flat || !matchMedia('(pointer: fine)').matches) return;
+  settleScroll = setTimeout(() => {
+    if (flat || moving || !matchMedia('(pointer: fine)').matches) return;
+    const nearest = Math.round(position());
+    if (Math.abs(scrollY - nearest * size) > 2) go(nearest);
+  }, 180);
+}, { passive: true });
 addEventListener('resize', () => { const keep = step, was = size; fit(); if (!flat && size !== was && keep >= 0) scrollTo(0, keep * size); showWidth(); });
 document.addEventListener('input', (e) => { if (e.target.id === 'width') { lab.touched = true; lab.width = +e.target.value; showWidth(); } });
 document.addEventListener('click', async (e) => {
@@ -266,9 +283,12 @@ document.addEventListener('click', async (e) => {
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'lang') {
+    const keep = moving ? target : Math.round(position()), wasFlat = flat;
+    // Cancel a transition before replacing all scene elements.
+    moving = 0; root.style.scrollSnapType = ''; clearTimeout(settleScroll);
     locale = e.target.value; map.lang = sampleLocale(); map.run++; lab.run++;
     const u = new URL(location.href); u.searchParams.set('lang', locale); history.replaceState(null, '', u);
-    render(); $('#lang').focus({ preventScroll: true });
+    render(); if (!wasFlat && !flat) { scrollTo(0, keep * size); paint(); } $('#lang').focus({ preventScroll: true });
   } else if (e.target.id === 'map-lang') drawMap(e.target.value);
   else if (e.target.id === 'lab-lang') { lab.touched = true; setKind(lab.kind); }
 });

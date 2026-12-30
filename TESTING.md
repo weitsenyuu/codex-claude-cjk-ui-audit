@@ -20,3 +20,5 @@ Not tested yet:
 - Japanese and Korean wording is not yet reviewed by native speakers; feedback is welcome.
 
 2026-12-30 localization verification: 46/46 tests passed with Playwright 1.65.2 Chromium on macOS (zero skips), including the original 22 hand-made cases and all 60 default widths for broken/fixed examples in four CJK locales. The actual CLI printed localized diagnostics in all five report languages. The website was checked on 320px and 390px mobile and 1440px desktop; language switching and the interactive samples were verified in Chromium. Native-language review and Safari/Firefox/Windows remain unverified.
+
+2026-12-30 scrolling regression: the previous localization commit could stop at scene 4.42 when the wheel was over the report or closed language selector. A new Chromium test reproduces the failure before the fix and passes afterward at 1004×762, including reverse navigation, native scroll settlement and changing language during a transition. Manual checks at 390×844 and 1440×900 also confirm that an overflowing result list scrolls internally and navigation continues at its boundary.

@@ -43,3 +43,30 @@ test('site language preference, switcher, live samples and translated rule text'
     }
   } finally {await browser.close();}
 });
+
+test('desktop does not stop between scenes when wheels cross language or result controls', {skip:reason},async()=>{
+  const browser=await chromium.launch();
+  const p=await browser.newPage({viewport:{width:1004,height:762},reducedMotion:'no-preference'});
+  const errors=[]; p.on('pageerror',e=>errors.push(e.message));
+  const at=async n=>{
+    await p.waitForFunction(n=>Math.abs(scrollY-n*document.querySelector('.stop').offsetHeight)<=2,n,{timeout:6000});
+    await p.waitForTimeout(230);
+    assert.ok(await p.evaluate(n=>Math.abs(scrollY-n*document.querySelector('.stop').offsetHeight)<=2,n));
+  };
+  try {
+    await p.goto(url+'?lang=zh-TW');
+    await p.evaluate(()=>scrollTo(0,4*document.querySelector('.stop').offsetHeight));
+    await at(4); await p.waitForFunction(()=>document.querySelector('#found').textContent.trim().length>0);
+    // The original regression let this wheel event scroll the document freely to 4.42.
+    await p.evaluate(()=>{const el=document.querySelector('#found');el.scrollTop=el.scrollHeight;});
+    await p.locator('#found').hover(); await p.mouse.wheel(0,320); await at(5);
+    await p.locator('#lang').hover(); await p.mouse.wheel(0,-320); await at(4);
+    // Native scrolling that does not go through the wheel handler must settle too.
+    await p.evaluate(()=>scrollTo(0,4.42*document.querySelector('.stop').offsetHeight)); await at(4);
+    // Changing language during an animation preserves the destination.
+    await p.mouse.move(500,100); await p.mouse.wheel(0,320);
+    await p.waitForTimeout(220); await p.locator('#lang').selectOption('ja'); await at(5);
+    assert.equal(await p.locator('html').getAttribute('lang'),'ja');
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); }
+});

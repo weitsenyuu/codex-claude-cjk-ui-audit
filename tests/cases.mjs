@@ -16,7 +16,7 @@ export const cases = [
   ['link inside a sentence', '<p>請先閱讀<a href="#">服務條款</a>再繼續</p>', 390, []],
   ['stand-alone small link', '<p><a href="#">服務條款</a></p>', 390, ['tap-target']],
   ['checkbox with a large label', '<label style="display:flex;align-items:center;min-height:44px;width:200px"><input type="checkbox">我同意</label>', 390, []],
-  ['small text input', '<input aria-label="姓名" style="font-size:14px;height:44px">', 390, ['input-zoom']],
+  ['small text input', '<p>姓名</p><input aria-label="姓名" style="font-size:14px;height:44px">', 390, ['input-zoom']],
   ['tap size is not judged on wide screens', '<button style="height:32px">儲存</button>', 1280, []],
   ['off-canvas drawer', '<nav style="position:fixed;left:-300px;top:0;width:280px"><p>選單</p></nav><p>內容</p>', 390, []],
   ['text over a picture has unknown contrast', '<div style="background:linear-gradient(#000,#fff)"><p style="color:#888">圖片上的文字</p></div>', 390, []],

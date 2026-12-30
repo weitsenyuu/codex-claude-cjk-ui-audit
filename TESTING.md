@@ -11,3 +11,12 @@ Not tested yet:
 - Windows, Safari, Firefox, and review by native Japanese and Korean readers.
 
 `npm test` skips the browser checks, and says so, when no browser is installed.
+
+## Localization update
+
+- Five-language terminal report (English, Traditional Chinese, Simplified Chinese, Japanese and Korean), including rule labels and diagnostic details. JSON output, rule IDs, original browser errors and exit codes remain unchanged.
+- Added Simplified Chinese broken/fixed examples; browser tests now exercise four CJK locales at every default width.
+- The interactive site has five UI languages, browser-language detection, explicit language URLs and independently selectable CJK demo languages. Browser tests cover these switches; translation keys and README links are checked.
+- Japanese and Korean wording is not yet reviewed by native speakers; feedback is welcome.
+
+2026-12-30 localization verification: 46/46 tests passed with Playwright 1.65.2 Chromium on macOS (zero skips), including the original 22 hand-made cases and all 60 default widths for broken/fixed examples in four CJK locales. The actual CLI printed localized diagnostics in all five report languages. The website was checked on 320px and 390px mobile and 1440px desktop; language switching and the interactive samples were verified in Chromium. Native-language review and Safari/Firefox/Windows remain unverified.

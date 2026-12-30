@@ -1,8 +1,10 @@
 # CJK UI Audit：中日韓介面檢查工具
 
+[繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [English](README.md)
+
 **找出只在某些螢幕寬度才會出現的中文、日文、韓文跑版。**
 
-[**打開互動介紹頁**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/) · [English](README.md) · Node.js 指令工具 · Agent Skill · MIT
+[**打開互動介紹頁**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-TW) · Node.js 指令工具 · Agent Skill · MIT
 
 ![同一個訂單頁檢查前後的對照：之前有被切掉的分頁按鈕和付款按鈕、行首的逗號、太淡太小的字，之後沒有問題。](docs/before-after.png)
 
@@ -34,7 +36,17 @@ node skills/cjk-ui-audit/scripts/cjk_ui_audit.mjs http://localhost:3000 --out cj
 - **警告：** 中日韓文字行高太擠、一行太長、韓文單字被拆行、點擊範圍太小、字太小、對比不足、輸入框在 iOS 會放大。
 - 用刪節號刻意截斷的文字會另外列成警告。
 
-每一種怎麼修，見[修正方法](skills/cjk-ui-audit/references/fixes.md)（英文）。
+每一種怎麼修，見[修正方法](skills/cjk-ui-audit/references/fixes.zh-TW.md)。
+
+## 選項
+
+- `--widths 320-480:4`：指定檢查寬度。
+- `--config <file>`：設定多個頁面與點擊步驟。
+- `--out <folder>`：輸出 JSON 報告及標記截圖。
+- `--lang en|zh-TW|zh-CN|ja|ko`：選擇終端報告語言（預設英文）；JSON、規則代碼與瀏覽器原始錯誤保持不變。
+- `--strict`：有警告也回傳失敗。
+
+結束碼：0 無錯誤、1 有錯誤、2 無法檢查。
 
 ## 限制
 

@@ -60,3 +60,18 @@ test('targets: only web addresses and existing files', () => {
   assert.equal(resolveTarget('https://example.com/a'), 'https://example.com/a');
   assert.match(resolveTarget(page), /^file:/); assert.throws(() => resolveTarget('nope.html'));
 });
+
+test('the CLI accepts all five report languages without changing JSON or exit codes', async () => {
+  const langs = ['en','zh-TW','zh-CN','ja','ko'];
+  const fixture = () => fake({issues:()=>[{...issue('clipped'),detail:'text is 4px wider than its box'}]});
+  const results = [];
+  for (const lang of langs) {
+    const human = await run([page,'--widths','390','--lang',lang],fixture());
+    assert.equal(human.code, 1, lang);
+    results.push(human.out);
+    const json = await run([page,'--widths','390','--lang',lang,'--json'],fixture());
+    assert.equal(json.code,1,lang);
+    assert.equal(JSON.parse(json.out).pages[0].issues[0].detail,'text is 4px wider than its box');
+  }
+  assert.equal(new Set(results).size,5);
+});

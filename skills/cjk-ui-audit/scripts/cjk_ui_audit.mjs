@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pageCheck } from './page_check.mjs';
-import { RULES, defaultWidths, parseWidths, groupIssues, validateRules, formatReport } from './lib.mjs';
+import { LANGUAGES, RULES, defaultWidths, parseWidths, groupIssues, validateRules, formatReport } from './lib.mjs';
 
 const HELP = `Usage: node cjk_ui_audit.mjs <url or .html file…> [options]
 
@@ -16,7 +16,7 @@ const HELP = `Usage: node cjk_ui_audit.mjs <url or .html file…> [options]
   --out <folder>     write report.json and one marked screenshot per page
   --storage <file>   Playwright storage state, for pages behind a sign-in
   --height <px>      viewport height (default 844)
-  --lang <en|zh-TW>  report language (default en)
+  --lang <en|zh-TW|zh-CN|ja|ko>  report language (default en)
   --json             print the full report as JSON
   --strict           exit 1 on warnings too
 
@@ -109,7 +109,7 @@ export async function main(argv, { chromium, log = console.log, error = console.
       widths: { type: 'string' }, config: { type: 'string' }, out: { type: 'string' }, storage: { type: 'string' }, height: { type: 'string' },
       lang: { type: 'string', default: 'en' }, json: { type: 'boolean' }, strict: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } } });
     if (v.help) { log(HELP); return 0; }
-    if (!['en', 'zh-TW'].includes(v.lang)) throw new Error('--lang must be en or zh-TW');
+    if (!LANGUAGES.includes(v.lang)) throw new Error(`--lang must be one of ${LANGUAGES.join(', ')}`);
     const config = v.config ? JSON.parse(fs.readFileSync(v.config, 'utf8')) : {};
     const dir = v.config ? path.dirname(path.resolve(v.config)) : process.cwd();
     const pages = [

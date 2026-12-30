@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订单确认</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "PingFang SC", "Noto Sans SC", sans-serif; font-size: 16px; color: #1d2433; background: #f4f5f7; }
+main { max-width: 480px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+h1, h2, p { margin: 0; }
+.card { background: #fff; border-radius: 12px; padding: 16px; }
+.tabs { display: flex; gap: 8px; }
+.tabs button { flex: 1; border: 0; border-radius: 8px; background: #e6e9ef; color: #1d2433; font: inherit; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row .grow { flex: 1; min-width: 0; }
+.pay { border: 0; border-radius: 8px; background: #1f4fd8; color: #fff; font: inherit; font-weight: 700; }
+/* Every rule below is a real-world mistake. Compare with the fixed page. */
+h1 { font-size: 24px; line-height: 1.2; }
+.tabs button { height: 32px; padding: 0 16px; white-space: nowrap; overflow: hidden; }
+.note { line-height: 1.2; word-break: break-all; line-break: anywhere; }
+.hint { font-size: 11px; color: #a3aab8; }
+.price { white-space: nowrap; }
+.pay { height: 36px; width: 88px; white-space: nowrap; overflow: hidden; }
+.badge { width: 340px; background: #fff3d6; border-radius: 8px; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>确认你的订单</h1>
+<div class="tabs"><button type="button">配送上门</button><button type="button">便利店取货付款</button><button type="button">门店自取</button></div>
+<section class="card"><p class="note">下单后三个工作日内发货（不含周末及法定节假日），如商品缺货，我们会先通知您，再办理退款。</p></section>
+<p class="badge">再买 220 元即可免运费，优惠今晚结束。</p>
+<section class="card row"><div class="grow"><p class="price">订单总额 ¥1,280</p><p class="hint">含运费 80 元</p></div><button class="pay" type="button">前往安全支付页面</button></section>
+<p class="hint">付款后可在「我的订单」查看进度。</p>
+</main>
+</body>
+</html>

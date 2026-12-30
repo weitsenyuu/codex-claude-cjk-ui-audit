@@ -23,7 +23,7 @@ test('hand-made cases, including ones that must stay silent', { skip: reason }, 
   fs.rmSync(dir, { recursive: true });
 });
 test('broken examples fail and fixed examples are clean at every width', { skip: reason }, async () => {
-  for (const lang of ['zh-TW', 'ja', 'ko']) {
+  for (const lang of ['zh-TW', 'zh-CN', 'ja', 'ko']) {
     const r = await audit({ chromium, widths: defaultWidths(), settings: DEFAULTS, pages: [{ name: 'broken', url: example(`broken.${lang}`) }, { name: 'fixed', url: example(`fixed.${lang}`) }] });
     assert.ok(rules(r.pages[0]).includes('clipped'), lang); assert.deepEqual(r.pages[1].issues, [], lang);
   }

@@ -2,8 +2,11 @@
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement;
 const repo = 'https://github.com/weitsenyuu/codex-claude-cjk-ui-audit';
-let en = new URLSearchParams(location.search).get('lang') === 'en';
-const t = (zh, english) => (en ? english : zh);
+let locale = initialLocale();
+const t = (zh, english) => locale === 'en' ? english : locale === 'zh-TW' ? zh : COPY[english]?.[['zh-CN','ja','ko'].indexOf(locale)] ?? english;
+const sampleLocale = () => locale === 'en' ? 'zh-TW' : locale;
+const options = (langs, selected) => langs.map(l => `<option value="${l}" lang="${l}"${l === selected ? ' selected' : ''}>${LOCALES[l]}</option>`).join('');
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const paths = { down: 'M12 4v16m-6-6 6 6 6-6', external: 'M6 18 18 6M6 6h12v12', globe: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-6 5-6 13 0 18 6-5 6-13 0-18Z', again: 'M4 11a8 8 0 1 1 2 6M4 4v7h7' };
@@ -67,7 +70,7 @@ async function showWidth() {
 }
 function setKind(kind) {
   lab.kind = kind; $$('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === kind));
-  lab.ok = load($('#frame'), kind, 'zh-TW'); return showWidth();
+  lab.ok = load($('#frame'), kind, $('#lab-lang').value); return showWidth();
 }
 async function tour() {
   if (lab.toured) return; lab.toured = true;
@@ -76,7 +79,7 @@ async function tour() {
 }
 
 /* Width map, measured on this device */
-const map = { lang: 'zh-TW', run: 0, drawn: false };
+const map = { lang: sampleLocale(), run: 0, drawn: false };
 async function drawMap(lang) {
   const mine = ++map.run; map.lang = lang; map.drawn = true;
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
@@ -130,9 +133,9 @@ const names = () => [t('開場', 'Opening'), '390px', '416px', t('寬度地圖',
 const cmd = (c) => `<code>${c}</code><button type="button" data-copy="${c}">${t('複製', 'Copy')}</button>`;
 
 function render() {
-  root.lang = en ? 'en' : 'zh-Hant'; document.title = 'CJK UI Audit';
+  root.lang = locale; document.title = 'CJK UI Audit';
   $('#app').innerHTML = `
-  <header><a class="brand" href="#1" data-go="0"><img src="mark.svg" alt="">CJK UI Audit</a><div class="tools"><button id="lang" type="button">${icon('globe')}${en ? '中文' : 'EN'}</button><a href="${repo}">GitHub ${icon('external')}</a></div></header>
+  <header><a class="brand" href="#1" data-go="0"><img src="mark.svg" alt="">CJK UI Audit</a><div class="tools"><select id="lang" aria-label="${t('語言','Language')}">${options(Object.keys(LOCALES),locale)}</select><a href="${repo}">GitHub ${icon('external')}</a></div></header>
   <nav class="dots" aria-label="${t('頁面', 'Pages')}">${names().map((n, i) => `<button type="button" data-go="${i}" aria-label="${n}"><span>${n}</span></button>`).join('')}</nav>
   <div class="bar"></div><div id="edge"></div>
   <main>
@@ -144,13 +147,13 @@ function render() {
       <div class="swap"><div data-side="0"><h2>${t('看起來沒事。', 'Looks fine.')}</h2><p>${t('一般只會用這個手機寬度檢查一次。', 'Most checks stop at one phone width like this.')}</p></div>
       <div data-side="1"><h2>${t('「款。」落單了。', '“款。” is alone.')}</h2><p>${t('同一段話，螢幕只寬了 26px。', 'Same words. The screen is only 26px wider.')}</p></div></div></div>
       <div class="phoneBox"><div class="phone" lang="zh-TW"><div><h3>確認你的訂單</h3><section>下單後會在三個工作天內出貨（不含週末與國定假日），如果商品缺貨，我們會先通知你，再辦理退<mark>款。</mark></section><i></i></div></div></div></div></section>
-  <section class="page" id="p-map"><div class="in"><div class="top"><h2 class="up">${t('60 種寬度，<br>一次量完。', '60 widths,<br>one run.')}</h2><div class="seg up" style="--d:1"><button type="button" data-lang="zh-TW" aria-pressed="true">中文</button><button type="button" data-lang="ja" aria-pressed="false">日本語</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div></div>
+  <section class="page" id="p-map"><div class="in"><div class="top"><h2 class="up">${t('60 種寬度，<br>一次量完。', '60 widths,<br>one run.')}</h2><div class="seg up" style="--d:1"><select id="map-lang" aria-label="${t('範例語言','Example language')}">${options(['zh-TW','zh-CN','ja','ko'],map.lang)}</select></div></div>
       <div id="rows" class="rows"></div><div class="axis" aria-hidden="true"><span>320px</span><span>544px</span><span>768px</span></div>
       <p class="up" style="--d:2">${t('有顏色的格子就是壞掉的寬度，剛才在你的裝置上量的。這裡畫出其中 57 種。', 'Coloured cells are broken widths, measured on your device just now. This shows 57 of them.')}</p></div></section>
   <section class="page" id="p-lab"><div class="in"><div class="say"><h2 class="up">${t('換你拉拉看。', 'Your turn. Drag it.')}</h2><p class="up" style="--d:1">${t('每拉一格就重新檢查。紅框是錯誤，橘框是建議。', 'Every step checks again. Red is an error, orange a warning.')}</p>
-      <div class="seg up" style="--d:2"><button type="button" data-kind="broken" aria-pressed="true">${t('寫壞的', 'Broken')}</button><button type="button" data-kind="fixed" aria-pressed="false">${t('修好的', 'Fixed')}</button></div></div>
-      <div class="lab"><div class="stage"><iframe id="frame" tabindex="-1" title="${t('被檢查的範例頁', 'The page being checked')}"></iframe></div><div class="dial"><output id="shown" for="width"></output><input id="width" type="range" min="320" max="480" step="2" aria-label="${t('螢幕寬度', 'Screen width')}"></div><ul class="found" id="found" aria-live="polite"></ul></div></div></section>
-  <section class="page" id="p-rules"><div class="track">${DEMOS.map((d, i) => `<article class="rule"><div class="in"><h2>${d.h[+en]}</h2><div class="demo">${d.button ? `<div class="payBtn">${d.button}</div>` : `<div class="lines" lang="${i === 3 ? 'ko' : 'zh-TW'}"></div>`}</div><button type="button" class="state" data-play="${i}"></button><p>${d.p[+en]}</p></div></article>`).join('')}</div></section>
+      <div class="seg up" style="--d:2"><button type="button" data-kind="broken" aria-pressed="true">${t('寫壞的', 'Broken')}</button><button type="button" data-kind="fixed" aria-pressed="false">${t('修好的', 'Fixed')}</button><select id="lab-lang" aria-label="${t('範例語言','Example language')}">${options(['zh-TW','zh-CN','ja','ko'],sampleLocale())}</select></div></div>
+      <div class="lab"><div class="stage"><iframe id="frame" tabindex="-1" title="${t('被檢查的範例頁', 'The page being checked')}"></iframe></div><div class="dial"><output id="shown" for="width"></output><input id="width" type="range" min="320" max="480" step="2" aria-label="${t('螢幕寬度', 'Screen width')}"></div><ul class="found" id="found" aria-live="polite" tabindex="0"></ul></div></div></section>
+  <section class="page" id="p-rules"><div class="track">${DEMOS.map((d, i) => `<article class="rule"><div class="in"><h2>${t(...d.h)}</h2><div class="demo">${d.button ? `<div class="payBtn">${d.button}</div>` : `<div class="lines" lang="${i === 3 ? 'ko' : 'zh-TW'}"></div>`}</div><button type="button" class="state" data-play="${i}"></button><p>${t(...d.p)}</p></div></article>`).join('')}</div></section>
   <section class="page" id="p-start"><div class="in"><h2 class="up">${t('裝好，叫 AI 去量。', 'Install. Ask your agent.')}</h2><div class="steps">
       <div class="up" style="--d:1"><b>${t('1. 在專案裡裝瀏覽器', '1. Add a browser')}</b>${cmd('npm install -D playwright && npx playwright install chromium')}</div>
       <div class="up" style="--d:2"><b>${t('2. 安裝 skill', '2. Install the skill')}</b>${cmd('npx skills add weitsenyuu/codex-claude-cjk-ui-audit')}</div>
@@ -231,7 +234,7 @@ function go(n) {
 }
 let lastWheel = 0, lastSize = 0, spent = false, sum = 0;
 addEventListener('wheel', (e) => {
-  if (flat || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  if (flat || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest?.("select,.found")) return;
   e.preventDefault();
   const now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 32 : 1), a = Math.abs(d);
   if (now - lastWheel > 160 || (!moving && a > lastSize * 1.7 + 6)) { spent = false; sum = 0; }   // a new swipe, not the tail of the last one
@@ -241,7 +244,7 @@ addEventListener('wheel', (e) => {
   spent = true; go(Math.round(position()) + Math.sign(sum));
 }, { passive: false });
 addEventListener('keydown', (e) => {
-  if (flat || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input')) return;
+  if (flat || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input,select')) return;
   const step1 = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] ?? (e.key === ' ' && !e.target.closest('button,a') ? (e.shiftKey ? -1 : 1) : 0);
   if (step1) { e.preventDefault(); go((moving ? target : Math.round(position())) + step1); }
   if (e.key === 'Home') { e.preventDefault(); go(0); } if (e.key === 'End') { e.preventDefault(); go(LAST); }
@@ -260,10 +263,14 @@ document.addEventListener('click', async (e) => {
     let ok = false; try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch { getSelection().selectAllChildren(b.previousElementSibling); }
     b.textContent = ok ? t('已複製', 'Copied') : t('已選取', 'Selected'); setTimeout(() => { b.textContent = t('複製', 'Copy'); }, 1600);
   }
-  if (b.id === 'lang') {
-    en = !en; try { const u = new URL(location.href); if (en) u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch { /* preview frame */ }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'lang') {
+    locale = e.target.value; map.lang = sampleLocale(); map.run++; lab.run++;
+    const u = new URL(location.href); u.searchParams.set('lang', locale); history.replaceState(null, '', u);
     render(); $('#lang').focus({ preventScroll: true });
-  }
+  } else if (e.target.id === 'map-lang') drawMap(e.target.value);
+  else if (e.target.id === 'lab-lang') { lab.touched = true; setKind(lab.kind); }
 });
 document.body.insertAdjacentHTML('beforeend', `<div aria-hidden="true">${'<div class="stop"></div>'.repeat(LAST + 1)}</div>`);
 render();

@@ -1,6 +1,6 @@
 ---
 name: cjk-ui-audit
-description: Audit a web page for Chinese, Japanese or Korean text and mobile layout bugs in a real browser, across phone to desktop widths. Use when building or changing a page with CJK text, or when someone reports clipped buttons, text overflow, orphan characters, punctuation at the start of a line, Korean words split across lines, cramped line height, 跑版, 文字被切, 孤字, 避頭尾, 文字はみ出し, 禁則処理, 글자 잘림 or 줄바꿈 problems.
+description: Audit a web page for Chinese, Japanese or Korean text and mobile layout bugs in a real browser, across phone to desktop widths. Use when building or changing a page with CJK text, or when someone reports clipped buttons, text overflow, orphan characters, punctuation at the start of a line, Korean words split across lines, cramped line height, 跑版, 排版错乱, 文字被截断, 文字被切, 孤字, 避頭尾, 文字のはみ出し, 改行崩れ, 禁則処理, 글자 잘림, 레이아웃 깨짐 or 줄바꿈 problems.
 license: MIT
 ---
 
@@ -17,10 +17,10 @@ Measure first, then fix, then measure again. Do not judge layout from the source
    ```
    If it says that Playwright is missing, show the user the two install commands it prints and ask before you run them.
 3. Read the report. Each problem has a rule, a selector and the width range where it happens. Open the marked screenshot before you change anything.
-4. Fix the cause, not one width. See [references/fixes.md](references/fixes.md) for each rule.
+4. Fix the cause, not one width. See [references/fixes.md](references/fixes.md) for each rule. Localized references: [繁體中文](references/fixes.zh-TW.md), [简体中文](references/fixes.zh-CN.md), [日本語](references/fixes.ja.md), [한국어](references/fixes.ko.md).
 5. Run the same command again. Finished means no errors, and each remaining warning is either fixed or explained to the user.
 
-Useful options: `--widths 320-480:4` for a closer look, `--config` for several pages or a menu that needs a click, `--lang zh-TW` for a Chinese report, `--json` for the full data.
+Useful options: `--widths 320-480:4` for a closer look, `--config` for several pages or a menu that needs a click, `--lang <en|zh-TW|zh-CN|ja|ko>` for the report language (choose the user’s language; do not change the target page’s language), `--json` for the full data.
 
 ## Judgement
 

@@ -38,3 +38,18 @@ test('report prints in both languages and shows failures', () => {
   assert.match(formatReport(r), /Orphan character[\s\S]*320px[\s\S]*HTTP 404/);
   assert.match(formatReport(r, 'zh-TW'), /孤字/);
 });
+
+test('all rule labels and report details are localized in five languages', async () => {
+  const { LANGUAGES } = await import('../skills/cjk-ui-audit/scripts/lib.mjs');
+  const { localizeDetail } = await import('../skills/cjk-ui-audit/scripts/report-details.mjs');
+  const details = ['page scrolls sideways: content 500px, viewport 390px','text is 7px wider than its box','text is 8px taller than its box','text runs from -1px to 500px, viewport 390px','last of 3 lines is only "款。"', 'line 2 starts with "。"', 'line 1 ends with "（"', '"공휴|일" is split across lines', 'line-height 1.20, recommended 1.5 or more', 'about 50 full-width characters per line, recommended 40 or fewer', '11px, recommended 12px or more', '2.30:1, needs 4.5:1', '14px input text makes iOS Safari zoom in, use 16px or more', '32×33px, recommended 44×44px'];
+  for (const lang of LANGUAGES) {
+    for (const rule of Object.values(RULES)) assert.ok(rule[lang], lang);
+    for (const detail of details) {
+      const localized = localizeDetail(detail, lang);
+      if (lang === 'en') assert.equal(localized, detail);
+      else assert.notEqual(localized, detail, lang);
+    }
+    assert.match(formatReport({errors:1,warnings:0,pages:[{name:'test',widths:[390],issues:[{rule:'clipped',level:'error',selector:'p',detail:details[1],ranges:[[390,390]]}]}]}, lang), new RegExp(RULES.clipped[lang]));
+  }
+});

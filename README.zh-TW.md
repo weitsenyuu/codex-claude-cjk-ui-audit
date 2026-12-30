@@ -6,11 +6,13 @@
 
 [**打開互動介紹頁**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-TW) · Node.js 指令工具 · Agent Skill · MIT
 
-![同一個訂單頁檢查前後的對照：之前有被切掉的分頁按鈕和付款按鈕、行首的逗號、太淡太小的字，之後沒有問題。](docs/before-after.png)
+[![同一個訂單頁從 320px 檢查到 480px：320 到 376px 按鈕的字被切掉，416 到 424px 最後一行只剩一個字，修好後 0 個錯誤。](docs/demo.zh-TW.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-TW)
 
 它用真的瀏覽器打開你的網頁，從 320px 的手機一路檢查到桌機寬度，告訴你哪裡壞了、在哪些寬度會壞。全部在你的電腦上執行，不呼叫 AI 模型，也不會把資料傳出去。
 
 例如範例頁裡有個孤字只在 416 到 424px 之間出現，只測 390px 永遠看不到。
+
+![同一個訂單頁檢查前後的對照：之前有被切掉的分頁按鈕和付款按鈕、行首的逗號、太淡太小的字，之後沒有問題。](docs/before-after.png)
 
 ## 開始使用
 

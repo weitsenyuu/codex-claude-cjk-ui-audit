@@ -6,7 +6,7 @@
 
 [**See it work**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=en) · Node.js CLI · Agent Skill · MIT
 
-![The same order page before and after the audit. Before: a clipped tab, a clipped payment button, a comma at the start of a line, faint small text. After: no problems.](docs/before-after.png)
+[![An order page swept from 320px to 480px. A button is clipped at 320 to 376px and one character drops to the last line at 416 to 424px. After the fix, 0 errors.](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=en)
 
 CJK UI Audit opens your page in a real browser, sweeps it from 320px phones to desktop, and tells you what breaks and at which widths. It runs locally, calls no AI model and sends nothing anywhere.
 
@@ -21,6 +21,8 @@ broken.zh-TW.html  (60 widths, 320–1440px)
 ```
 
 That orphan exists between 416 and 424px only. A test at 390px never sees it.
+
+![The same order page before and after the audit. Before: a clipped tab, a clipped payment button, a comma at the start of a line, faint small text. After: no problems.](docs/before-after.png)
 
 ## Quick start
 

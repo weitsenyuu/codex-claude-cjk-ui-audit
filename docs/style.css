@@ -29,7 +29,17 @@ header.dark{color:#fff}
 .dots button[aria-current]:before{height:22px;opacity:1}
 .dots span{position:absolute;right:42px;white-space:nowrap;font-size:14px;padding:3px 12px;border-radius:14px;background:#211d2e;color:#fff;opacity:0;pointer-events:none;transition:opacity .15s}
 .dots button:hover span,.dots button:focus-visible span{opacity:1}
-.bar{position:fixed;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#8146ec,#e55734);transform-origin:left;transform:scaleX(0);z-index:30}
+.bar{position:fixed;inset:auto 0 0;z-index:20;height:calc(34px + env(safe-area-inset-bottom));padding:0 18px env(safe-area-inset-bottom);display:grid;align-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;--p:0}
+.bar.held{cursor:grabbing}
+.rail{position:relative;height:4px;border-radius:4px;background:#2a194826;transition:height .15s}
+.bar:hover .rail,.bar.held .rail{height:8px}
+.progress{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#6432cd,#e2556b);clip-path:inset(0 calc(100% - var(--p)*100%) 0 0 round 4px)}
+.rail b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#ffffffb0;z-index:1}
+.knob{position:absolute;z-index:2;top:50%;left:calc(var(--p)*100%);width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 6px #1b0d3a66,0 0 0 1px #1b0d3a22;transition:scale .15s}
+.bar:hover .knob,.bar.held .knob{scale:1.4}
+.bar output{position:absolute;bottom:calc(100% + 2px);left:clamp(84px,calc(18px + (100% - 36px)*var(--p)),calc(100% - 84px));translate:-50% 6px;padding:6px 14px;border-radius:18px;background:#1b0d3a;color:#fff;font-size:15px;font-weight:650;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,translate .15s}
+.bar.held output,.bar:focus-visible output{opacity:1;translate:-50% 0}
+.bar.dark .rail{background:#ffffff3d}.bar.dark .rail b{background:#00000055}.bar.dark output{background:#fff;color:#1b0d3a}
 
 /* Pages */
 .page{position:fixed;inset:0;overflow:hidden;visibility:hidden;will-change:transform;display:flex}
@@ -208,3 +218,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 :root[lang="ko"] :is(p,h1,h2,b,q,.found,.row){word-break:keep-all;overflow-wrap:anywhere}
 .phrase{white-space:nowrap}
+
+.bar:focus-visible{outline:none}.bar:focus-visible .knob{outline:3px solid #a37bff;outline-offset:3px}
+.page .in{padding-bottom:max(38px,clamp(20px,4vh,44px))}
+#p-open .hint{bottom:38px}
+.flat .page .in{padding-bottom:48px}

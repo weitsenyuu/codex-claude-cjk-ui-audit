@@ -137,7 +137,7 @@ function render() {
   $('#app').innerHTML = `
   <header><a class="brand" href="#1" data-go="0"><img src="mark.svg" alt="">CJK UI Audit</a><div class="tools"><select id="lang" aria-label="${t('語言','Language')}">${options(Object.keys(LOCALES),locale)}</select><a href="${repo}">GitHub ${icon('external')}</a></div></header>
   <nav class="dots" aria-label="${t('頁面', 'Pages')}">${names().map((n, i) => `<button type="button" data-go="${i}" aria-label="${n}"><span>${n}</span></button>`).join('')}</nav>
-  <div class="bar"></div><div id="edge"></div>
+  <div class="bar" role="slider" tabindex="0" aria-label="${t('拖曳換頁', 'Drag to change page')}" aria-valuemin="1" aria-valuemax="${LAST + 1}"><output></output><div class="rail">${PAGES.slice(1).map((g) => `<b style="left:${g.at / LAST * 100}%"></b>`).join('')}<div class="progress"></div><i class="knob"></i></div></div><div id="edge"></div>
   <main>
   <section class="page" id="p-open"><div class="in"><div class="orb"></div><div class="words">
       <h1>${t('有些字，<span style="white-space:nowrap">只在 <em>416px</em></span><br>跑<span class="fall">掉</span><span class="fall">。</span>', 'Some text only<br>breaks at <em class="fall">416px.</em>')}</h1>
@@ -191,7 +191,7 @@ function paint() {
   if (box.dataset.w !== String(px)) { box.dataset.w = px; $('.phone').style.setProperty('--w', px); $('#num').textContent = px; }
   $('.track').style.setProperty('--s', clamp(p - 5, 0, 3));
   const e = clamp(p - 2), edge = $('#edge').style; edge.visibility = e > 0 && e < 1 && !calm ? 'visible' : 'hidden'; edge.left = e * 100 + '%';
-  $('.bar').style.transform = `scaleX(${p / LAST})`;
+  $('.bar').style.setProperty('--p', p / LAST);
   const now = Math.round(p); if (now !== step) arrive(now);
 }
 function arrive(n) {
@@ -199,6 +199,7 @@ function arrive(n) {
   PAGES.forEach((q) => $('#p-' + q.id).classList.toggle('on', q === g));
   $('header').classList.toggle('dark', !!g.dark); $('.dots').classList.toggle('dark', !!g.dark);
   $$('.dots button').forEach((b, i) => (i === n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+  const bar = $('.bar'); bar.setAttribute('aria-valuenow', n + 1); bar.setAttribute('aria-valuetext', names()[n]); $('.bar output').textContent = `${n + 1}/${LAST + 1} ${names()[n]}`; bar.classList.toggle('dark', !!g.dark);
   if (n === 1 || n === 2) { $('#p-width').classList.toggle('broke', n === 2); }
   $$('[data-side]').forEach((s) => s.toggleAttribute('data-off', (n >= 2) !== (s.dataset.side === '1')));
   if (n >= 2 && !map.drawn) drawMap(map.lang);
@@ -222,7 +223,7 @@ let moving = 0, moveSerial = 0, target = 0;
 function go(n) {
   n = clamp(n, 0, LAST);
   if (flat) { $('#p-' + PAGES.find((q) => n >= q.at && n <= q.to).id).scrollIntoView(); return; }
-  if (reduce.matches) { scrollTo(0, n * size); return; }
+  if (reduce.matches) { scrollTo(0, n * size); root.style.scrollSnapType = ''; return; }
   const from = scrollY, to = n * size, begin = performance.now(), mine = ++moveSerial, time = Math.min(1500, 850 + 90 * (Math.abs(n - position()) - 1)); target = n; moving = mine;
   root.style.scrollSnapType = 'none';
   const ease = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
@@ -249,11 +250,22 @@ addEventListener('wheel', (e) => {
 }, { passive: false });
 addEventListener('keydown', (e) => {
   if (flat || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input,select')) return;
+  if (e.target.classList?.contains('bar') && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); go((moving ? target : Math.round(position())) + (e.key === 'ArrowRight' ? 1 : -1)); return; }
   const step1 = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] ?? (e.key === ' ' && !e.target.closest('button,a') ? (e.shiftKey ? -1 : 1) : 0);
   if (step1) { e.preventDefault(); go((moving ? target : Math.round(position())) + step1); }
   if (e.key === 'Home') { e.preventDefault(); go(0); } if (e.key === 'End') { e.preventDefault(); go(LAST); }
 });
 addEventListener('touchstart', () => { if (moving) { moving = 0; root.style.scrollSnapType = ''; } }, { passive: true });
+/* The bar at the bottom: drag to look through the pages, let go to land on the nearest one. */
+let scrubbing = false;
+const scrub = (e) => { const b = $('.rail').getBoundingClientRect(); scrollTo(0, clamp((e.clientX - b.left) / b.width) * LAST * size); };
+document.addEventListener('pointerdown', (e) => {
+  const bar = e.target.closest?.('.bar'); if (!bar || e.button) return;
+  e.preventDefault(); try { bar.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+  moving = 0; scrubbing = true; bar.classList.add('held'); root.style.scrollSnapType = 'none'; scrub(e);
+});
+document.addEventListener('pointermove', (e) => { if (scrubbing) scrub(e); });
+for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, () => { if (!scrubbing) return; scrubbing = false; $('.bar').classList.remove('held'); go(Math.round(position())); });
 // Desktop wheel navigation normally lands on a whole scene. Native scrolling
 // (focus restoration, iframe scroll chaining, accessibility controls) can bypass
 // the wheel handler. Settle an interrupted native scroll to the nearest scene.
@@ -263,7 +275,7 @@ addEventListener('scroll', () => {
   clearTimeout(settleScroll);
   if (flat || !matchMedia('(pointer: fine)').matches) return;
   settleScroll = setTimeout(() => {
-    if (flat || moving || !matchMedia('(pointer: fine)').matches) return;
+    if (flat || moving || scrubbing || !matchMedia('(pointer: fine)').matches) return;
     const nearest = Math.round(position());
     if (Math.abs(scrollY - nearest * size) > 2) go(nearest);
   }, 180);

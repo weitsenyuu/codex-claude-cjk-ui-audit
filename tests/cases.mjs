@@ -1,0 +1,26 @@
+// [name, body HTML, viewport width, rules that must be reported]. Everything else must stay silent.
+export const cases = [
+  ['short scroller is reachable', '<div style="overflow-x:auto;width:300px"><p style="white-space:nowrap;margin:0">可以左右滑動的一長串文字不算被切掉也不算溢出喔真的</p></div>', 320, []],
+  ['screen-reader-only text', '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">給螢幕閱讀器的長長說明文字</span><p>內容</p>', 390, []],
+  ['ellipsis is on purpose', '<p style="width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">這是一段很長的標題文字</p>', 390, ['truncated']],
+  ['line clamp is on purpose', '<p style="width:160px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6">這是一段很長的摘要文字，超過兩行之後就會被收起來，後面還有很多很多內容。</p>', 390, ['truncated']],
+  ['closed details', '<details><summary style="padding:12px">更多說明</summary><p style="width:40px;overflow:hidden;white-space:nowrap">看不到的長長文字</p></details>', 390, []],
+  ['tight single line is not clipped', '<p style="line-height:1;overflow:hidden">單行標題</p>', 390, []],
+  ['cut off at the bottom', '<p style="height:24px;width:160px;line-height:1.6;overflow:hidden">第二行以後的文字會被直接切掉，讀者看不到。</p>', 390, ['clipped']],
+  ['clipped by an ancestor', '<div style="width:100px;overflow:hidden"><p style="width:200px;margin:0">外層把文字切掉了喔</p></div>', 390, ['clipped']],
+  ['a forced break is not an orphan', '<p style="line-height:1.6">第一行文字<br>完</p>', 390, []],
+  ['two characters across inline tags are fine', '<p style="width:64px;line-height:1.6">一二三四<b>五</b>六</p>', 390, []],
+  ['orphan after an inline tag', '<p style="width:80px;line-height:1.6">一二三<b>四五</b>六</p>', 390, ['orphan']],
+  ['ruby text is not a line', '<p style="line-height:2"><ruby>漢<rt>かん</rt></ruby><ruby>字<rt>じ</rt></ruby>の読み方</p>', 390, []],
+  ['vertical writing is skipped', '<p style="writing-mode:vertical-rl;height:120px;line-height:1.6">直排的文字現在不檢查換行</p>', 390, []],
+  ['link inside a sentence', '<p>請先閱讀<a href="#">服務條款</a>再繼續</p>', 390, []],
+  ['stand-alone small link', '<p><a href="#">服務條款</a></p>', 390, ['tap-target']],
+  ['checkbox with a large label', '<label style="display:flex;align-items:center;min-height:44px;width:200px"><input type="checkbox">我同意</label>', 390, []],
+  ['small text input', '<input aria-label="姓名" style="font-size:14px;height:44px">', 390, ['input-zoom']],
+  ['tap size is not judged on wide screens', '<button style="height:32px">儲存</button>', 1280, []],
+  ['off-canvas drawer', '<nav style="position:fixed;left:-300px;top:0;width:280px"><p>選單</p></nav><p>內容</p>', 390, []],
+  ['text over a picture has unknown contrast', '<div style="background:linear-gradient(#000,#fff)"><p style="color:#888">圖片上的文字</p></div>', 390, []],
+  ['low contrast on a plain background', '<p style="color:#aaa">太淡的文字</p>', 390, ['contrast']],
+  ['English only: no CJK rules', '<p style="width:120px;line-height:1.2">Plain English text that wraps a</p>', 390, []],
+];
+export const wrapCase = (body, lang = 'zh-TW') => `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>body{margin:16px;font-size:16px;background:#fff;color:#111}</style><body>${body}</body></html>`;

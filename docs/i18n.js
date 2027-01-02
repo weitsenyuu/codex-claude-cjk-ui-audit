@@ -46,9 +46,9 @@ const COPY = {
 'A preview':['预览版','プレビュー版','미리보기 버전'],
 'No native review of Japanese or Korean yet.':['日文、韩文尚未经过母语读者审阅。','日本語・韓国語はネイティブ話者による確認がまだです。','일본어·한국어 원어민 검토는 아직 진행하지 않았습니다.'],
 'MIT License · Not affiliated with OpenAI or Anthropic':['MIT 许可证 · 与 OpenAI、Anthropic 无关联','MITライセンス · OpenAI・Anthropic とは無関係','MIT 라이선스 · OpenAI 및 Anthropic과 무관'],
-'Copied':['已复制','コピーしました','복사됨'],
+'Copied':['已复制','コピー済み','복사됨'],
 'Selected':['已选中','選択しました','선택됨'],
-'Overflow':['水平溢出','横方向のはみ出し','가로 넘침'],
+'Overflow':['水平溢出','横はみ出し','가로 넘침'],
 'Clipped text':['文字裁切','文字の欠け','글자 잘림'],
 'Bad line start':['标点换行错误','禁則処理違反','문장부호 줄바꿈 오류'],
 'Tight lines':['行距过小','行間が狭い','줄 간격 부족'],
@@ -69,6 +69,16 @@ const COPY = {
 'Korean puts spaces between words. Browsers may still break inside one.':['韩文用空格分词，但浏览器仍可能从词中间换行。','韓国語は分かち書きをしますが、ブラウザーは語の途中で改行する場合があります。','한국어는 띄어쓰기를 하지만 브라우저가 단어 중간에서 줄을 바꿀 수 있습니다.'],
 'Language':['语言','言語','언어'],
 'Example language':['示例语言','サンプルの言語','예시 언어'],
+'“款。” fell off':['「款。」掉到下一行了','「款。」だけ次の行に落ちました','「款。」만 다음 줄로 떨어졌습니다'],
+'Looks fine':['看起来没问题','問題なさそう','문제없어 보입니다'],
+'Fine at 390px. <br>Broken at 416px.':['390px 没事，<br>416px 字就掉了。','390px は問題なし。<br>416px で崩れる。','390px에서는 멀쩡하고,<br>416px에서는 깨집니다.'],
+'Finds Chinese, Japanese and Korean layout bugs at every screen width.':['在每一种屏幕宽度下，找出中文、日文、韩文的排版问题。','中国語・日本語・韓国語のレイアウト崩れを、あらゆる画面幅で見つけます。','중국어·일본어·한국어 레이아웃 오류를 모든 화면 너비에서 찾습니다.'],
+'Red is an error, grey a suggestion. Measured on your device just now, 57 of them shown.':['红色是错误，灰色是建议。刚才在你的设备上测量，这里显示 57 种。','赤はエラー、グレーは提案。この端末で計測した57種類を表示しています。','빨간색은 오류, 회색은 제안입니다. 이 기기에서 방금 측정한 57가지입니다.'],
+'Four common ones':['常见的四种','よくある4つ','흔한 네 가지'],
+'Add a browser':['在项目中安装浏览器','プロジェクトにブラウザーを追加','프로젝트에 브라우저 설치'],
+'Install the skill':['安装 Skill','スキルをインストール','스킬 설치'],
+'Tell Codex or Claude Code':['告诉 Codex 或 Claude Code','Codex または Claude Code に依頼','Codex 또는 Claude Code에 요청'],
+'View on GitHub':['查看 GitHub','GitHub で見る','GitHub에서 보기'],
 };
 function normalizeLocale(value) {
   const v = String(value || '').toLowerCase();

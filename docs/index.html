@@ -3,26 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf8ff">
+<meta name="theme-color" content="#08090b">
 <meta name="description" content="CJK UI Audit：找出中文、日文、韓文介面只在某些螢幕寬度才出現的跑版。Find clipped labels, orphans and bad line breaks in Chinese, Japanese and Korean UI. CLI + Agent Skill for Codex and Claude Code.">
 <meta property="og:title" content="CJK UI Audit for Codex &amp; Claude Code">
 <meta property="og:description" content="Find the Chinese, Japanese and Korean text bugs that only show up at some screen widths.">
-<meta property="og:image" content="https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/before-after.png">
+<meta property="og:image" content="https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="810">
+<meta property="og:image:alt" content="CJK UI Audit: at 416px the last Chinese character drops to a line of its own.">
 <link rel="alternate" hreflang="zh-TW" href="https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-TW">
 <link rel="alternate" hreflang="zh-CN" href="https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-CN">
 <link rel="alternate" hreflang="ja" href="https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ja">
 <link rel="alternate" hreflang="ko" href="https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ko">
 <link rel="alternate" hreflang="en" href="https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=en">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; frame-src 'self' blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>CJK UI Audit</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=bar">
+<link rel="stylesheet" href="shell.css?v=light1">
+<link rel="stylesheet" href="style.css?v=light1">
+<script defer src="i18n.js"></script>
+<script defer src="check.js"></script>
+<script defer src="examples.js"></script>
+<script defer src="light.js?v=light1"></script>
+<script defer src="shell.js?v=light1"></script>
+<script defer src="app.js?v=light1"></script>
 </head>
 <body>
-<div id="app"></div>
+<main id="reel"></main>
+<div id="front"></div>
 <noscript>請開啟 JavaScript。Please enable JavaScript.</noscript>
-<script src="check.js?v=bar"></script>
-<script src="examples.js?v=bar"></script>
-<script src="i18n.js?v=bar"></script>
-<script src="app.js?v=bar"></script>
 </body>
 </html>

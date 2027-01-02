@@ -6,7 +6,7 @@
 
 [**打开互动演示**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-CN) · Node.js CLI · Agent Skill · MIT
 
-[![同一个订单页从 320px 检查到 480px，找出问题出现的宽度，修复后 0 个错误。](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-CN)
+[![一句中文在 390px 正常，到 416px 最后一个字掉到下一行，变成红色。接着是 57 种宽度的问题分布、拖动宽度时的实时检查，以及修复后的样子。](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=zh-CN)
 
 使用真实浏览器，从 320px 手机到桌面宽度逐一检查网页，定位问题及其出现的宽度区间。检查在本地运行，不调用 AI 模型，也不上传页面。繁体示例中的孤字仅在 416–424px 出现，只检查 390px 就会遗漏。
 

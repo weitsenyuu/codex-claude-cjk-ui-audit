@@ -6,7 +6,7 @@
 
 [**See it work**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=en) · Node.js CLI · Agent Skill · MIT
 
-[![An order page swept from 320px to 480px. A button is clipped at 320 to 376px and one character drops to the last line at 416 to 424px. After the fix, 0 errors.](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=en)
+[![A Chinese sentence looks fine at 390px. At 416px its last character drops to a line of its own and turns red. Then a map of problems at 57 widths, a live check while the width is dragged, and the line after the fix.](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=en)
 
 CJK UI Audit opens your page in a real browser, sweeps it from 320px phones to desktop, and tells you what breaks and at which widths. It runs locally, calls no AI model and sends nothing anywhere.
 

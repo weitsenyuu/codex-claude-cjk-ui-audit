@@ -6,7 +6,7 @@
 
 [**インタラクティブデモ**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ja) · Node.js CLI · Agent Skill · MIT
 
-[![注文ページを320pxから480pxまで検査し、問題が発生する幅を特定。修正後はエラー0件。](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ja)
+[![中国語の一文は390pxでは問題なく、416pxで最後の文字が次の行に落ちて赤くなる。続いて57種類の幅の問題マップ、幅を動かしながらの検査、修正後の行。](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ja)
 
 実際のブラウザーで320pxのスマートフォン幅からデスクトップ幅まで検査し、問題の箇所と発生する幅の範囲を特定します。ローカルで実行し、AIモデルは呼び出さず、ページを外部に送信しません。繁体字中国語の例では416〜424pxでのみ孤立文字が発生し、390pxだけの検査では見逃します。
 

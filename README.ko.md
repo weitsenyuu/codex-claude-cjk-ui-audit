@@ -6,7 +6,7 @@
 
 [**인터랙티브 데모**](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ko) · Node.js CLI · Agent Skill · MIT
 
-[![주문 페이지를 320px부터 480px까지 검사해 문제가 생기는 너비를 찾고, 수정 후 오류 0개.](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ko)
+[![중국어 문장이 390px에서는 괜찮지만 416px에서 마지막 글자가 다음 줄로 떨어져 빨갛게 변합니다. 이어서 57개 너비의 문제 지도, 너비를 바꾸며 하는 검사, 수정된 줄이 나옵니다.](docs/demo.gif)](https://weitsenyuu.github.io/codex-claude-cjk-ui-audit/?lang=ko)
 
 실제 브라우저로 320px 모바일 화면부터 데스크톱 너비까지 검사해 문제 위치와 발생 너비를 확인합니다. 로컬에서 실행하며 AI 모델을 호출하거나 페이지를 외부로 전송하지 않습니다. 번체 중국어 예시에서는 416~424px에서만 마지막 줄에 글자가 홀로 남으므로 390px만 검사하면 놓칩니다.
 
